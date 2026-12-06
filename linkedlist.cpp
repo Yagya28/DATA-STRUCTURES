@@ -81,6 +81,10 @@ class LinkedList {
         }
 
         void insertAt(int pos, int value) {
+            if (pos < 1) {
+                cout << "Invalid Position." << endl;
+                return;
+            }
             Node* newNode = new Node;
 
             newNode->data = value;
@@ -105,6 +109,9 @@ class LinkedList {
                 cout << "Invalid Position." << endl;
                 return;
             }
+
+            newNode->next = ptr->next;
+            ptr->next = newNode;
         }
 
         void display() {
@@ -114,7 +121,7 @@ class LinkedList {
                 cout << temp->data << " ";
                 temp = temp->next;
             }
-            cout << "/nNULL";
+            cout << "\nNULL";
         }
         ~LinkedList() {
             while(head != NULL) {
@@ -128,5 +135,11 @@ class LinkedList {
 
 
 int main() {
-
+    LinkedList list;
+    list.AddFront(10);
+    list.AddLast(30);
+    list.insertAt(2, 20);
+    list.DeleteFront();
+    list.display();
+    return 0;
 }
