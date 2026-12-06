@@ -43,8 +43,15 @@ class ArraySearch {
 };
 
 int main() {
-    int arr[] = {2, 4, 5, 8, 9, 10};
-    int n = 6;
+    int n; 
+    int arr[100];
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    cout << "Enter " << n << " elements in ascending order: ";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
 
     ArraySearch obj(arr, n);
 
