@@ -34,8 +34,8 @@ public:
     // Insert at beginning
     void addFront(int x) {
         Node* newNode = new Node;
-
         newNode->data = x;
+        
         newNode->prev = header;
         newNode->next = header->next;
 
@@ -46,8 +46,8 @@ public:
     // Insert at end
     void addBack(int x) {
         Node* newNode = new Node;
-
         newNode->data = x;
+
         newNode->prev = trailer->prev;
         newNode->next = trailer;
 
